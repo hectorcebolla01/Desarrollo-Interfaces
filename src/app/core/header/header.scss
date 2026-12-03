@@ -1,0 +1,93 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque BEM: .cabecera (máximo 3 niveles de anidamiento)
+.cabecera {
+  background-color: $color-verde;
+  color: $color-crema;
+  border-bottom: 3px solid $color-cromo;
+
+  // Sobre fondo verde el foco se ve mejor en crema
+  :focus-visible {
+    outline-color: $color-crema;
+  }
+
+  &__contenedor {
+    @include contenedor;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: $espacio-md;
+  }
+
+  &__logo {
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+    font-weight: $peso-bold;
+    color: $color-crema;
+    text-decoration: none;
+  }
+
+  &__boton-menu {
+    padding: $espacio-sm $espacio-md;
+    font: inherit;
+    color: $color-crema;
+    background: transparent;
+    border: 1px solid $color-cromo;
+    border-radius: $radio;
+    cursor: pointer;
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  // Móvil: menú oculto hasta pulsar el botón. Tablet+: siempre visible.
+  &__nav {
+    display: none;
+    width: 100%;
+
+    &--abierta {
+      display: block;
+    }
+
+    @include tablet {
+      display: block;
+      width: auto;
+    }
+  }
+
+  &__lista {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+    margin: 0;
+    padding: $espacio-md 0 0;
+    list-style: none;
+
+    @include tablet {
+      flex-direction: row;
+      gap: $espacio-lg;
+      padding: 0;
+    }
+  }
+
+  &__enlace {
+    display: inline-block;
+    padding-block: $espacio-xs;
+    color: $color-crema;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color $transicion;
+
+    &:hover {
+      border-bottom-color: $color-cromo;
+    }
+
+    &--activo {
+      font-weight: $peso-semi;
+      border-bottom-color: $color-cuero;
+    }
+  }
+}

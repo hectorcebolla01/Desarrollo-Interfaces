@@ -1,0 +1,39 @@
+<header class="cabecera">
+  <div class="cabecera__contenedor">
+    <a class="cabecera__logo" routerLink="/">Classic Motor</a>
+
+    <button
+      class="cabecera__boton-menu"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto()"
+      (click)="alternarMenu()"
+    >
+      {{ menuAbierto() ? 'Cerrar' : 'Menú' }}
+    </button>
+
+    <nav
+      class="cabecera__nav"
+      id="menu-principal"
+      aria-label="Navegación principal"
+      [class.cabecera__nav--abierta]="menuAbierto()"
+    >
+      <ul class="cabecera__lista">
+        @for (enlace of enlaces; track enlace.ruta) {
+          <li class="cabecera__item">
+            <a
+              class="cabecera__enlace"
+              [routerLink]="enlace.ruta"
+              routerLinkActive="cabecera__enlace--activo"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: enlace.ruta === '/' }"
+              (click)="cerrarMenu()"
+            >
+              {{ enlace.texto }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

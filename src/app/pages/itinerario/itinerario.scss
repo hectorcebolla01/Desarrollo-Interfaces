@@ -1,0 +1,8 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque BEM: .itinerario
+.itinerario {
+  @include contenedor;
+  padding-block: $espacio-lg;
+}

@@ -1,0 +1,32 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque BEM: .pie
+.pie {
+  margin-top: $espacio-xl;
+  padding-block: $espacio-lg;
+  color: $color-cromo;
+  background-color: $color-texto;
+  border-top: 3px solid $color-cuero;
+
+  :focus-visible {
+    outline-color: $color-crema;
+  }
+
+  &__contenedor {
+    @include contenedor;
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &__texto {
+    margin: 0;
+    font-size: $texto-sm;
+  }
+}
