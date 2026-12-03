@@ -11,12 +11,12 @@
     display: flex;
     align-items: center;
     gap: $espacio-sm;
+  }
 
-    input {
-      width: 1.25rem;
-      height: 1.25rem;
-      accent-color: $color-verde; // el color de la marca ✓
-    }
+  &__check {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: $color-verde;
   }
 
   &__intro {

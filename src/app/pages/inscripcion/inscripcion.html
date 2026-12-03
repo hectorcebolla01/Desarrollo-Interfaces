@@ -155,7 +155,7 @@
     <!-- ================= CASILLA (NUEVO) ================= -->
     <div>
       <div class="inscripcion__casilla">
-        <input id="aceptaNormas" type="checkbox" formControlName="aceptaNormas"
+        <input class="inscripcion__check" id="aceptaNormas" type="checkbox" formControlName="aceptaNormas"
           [attr.aria-invalid]="tieneError('aceptaNormas')"
           [attr.aria-describedby]="tieneError('aceptaNormas') ? 'normas-error' : null" />
         <label for="aceptaNormas">He leído y acepto el reglamento del rally.</label>

@@ -30,9 +30,13 @@
   width: 100%;
   max-width: $ancho-max;
   margin-inline: auto;
-  padding-inline: $espacio-md;
+  padding-inline: $espacio-sm; // pantallas muy pequeñas (<375px): margen estrecho
+
+  @include movil {
+    padding-inline: $espacio-md; // desde 375px
+  }
 
   @include tablet {
-    padding-inline: $espacio-lg;
+    padding-inline: $espacio-lg; // desde 768px
   }
 }
