@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+// Bloque BEM: .tarjeta
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: $espacio-md;
+    background-color: $color-blanco;
+    border: 1px solid $color-cromo;
+    border-top: 4px solid $color-verde;
+    border-radius: $radio;
+    box-shadow: $sombra;
+    transition: transform $transicion;
+
+    &:hover {
+        transform: translateY(-4px); // se eleva un poco al pasar el ratón
+    }
+
+    &__cabecera {
+        margin-bottom: $espacio-md;
+    }
+
+    &__categoria {
+        display: inline-block;
+        padding: $espacio-xs $espacio-sm;
+        font-size: $texto-sm;
+        color: $color-blanco;
+        background-color: $color-burdeos;
+        border-radius: $radio;
+    }
+
+    &__titulo {
+        margin: $espacio-sm 0 0;
+        font-size: $texto-lg;
+    }
+
+    // Los 3 datos en 3 columnas iguales (CSS Grid)
+    &__datos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $espacio-sm;
+        margin: auto 0 0; // empuja los datos al fondo de la tarjeta
+        padding-top: $espacio-md;
+        border-top: 1px solid $color-cromo;
+    }
+
+    &__etiqueta {
+        font-size: $texto-sm;
+        color: $color-gris;
+    }
+
+    &__valor {
+        margin: 0;
+        font-family: $fuente-datos; // fuente monoespaciada para el toque "técnico"
+        font-weight: $peso-semi;
+    }
+}

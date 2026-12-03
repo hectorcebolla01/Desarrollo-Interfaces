@@ -5,7 +5,7 @@
   <ul class="catalogo__lista">
     @for (vehiculo of vehiculos(); track vehiculo.id) {
     <li class="catalogo__item">
-      {{ vehiculo.marca }} {{ vehiculo.modelo }} ({{ vehiculo.anio }})
+      <app-tarjeta-vehiculo [vehiculo]="vehiculo"></app-tarjeta-vehiculo>
     </li>
     } @empty {
     <li class="catalogo__item">Cargando vehículos…</li>

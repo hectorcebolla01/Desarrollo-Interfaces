@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { VehiculosService } from '../../services/vehiculo.service';
+import { TarjetaVehiculo } from '../../shared/tarjeta-vehiculo/tarjeta-vehiculo';
 
 @Component({
   selector: 'app-catalogo',
+  imports:[TarjetaVehiculo],
   templateUrl: './catalogo.html',
   styleUrl: './catalogo.scss',
 })

@@ -5,4 +5,22 @@
 .catalogo {
   @include contenedor;
   padding-block: $espacio-lg;
+
+  &__lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include escritorio {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $espacio-lg;
+    }
+  }
 }
