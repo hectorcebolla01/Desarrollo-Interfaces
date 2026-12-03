@@ -1,8 +1,10 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Vehiculo } from '../../modules/vehiculo.model';
 
 @Component({
   selector: 'app-tarjeta-vehiculo',
+  imports:[RouterLink],
   templateUrl: './tarjeta-vehiculo.html',
   styleUrl: './tarjeta-vehiculo.scss',
 })

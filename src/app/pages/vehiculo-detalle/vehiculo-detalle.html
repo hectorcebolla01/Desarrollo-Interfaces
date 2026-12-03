@@ -1,0 +1,42 @@
+<section class="ficha">
+    <a class="ficha__volver" routerLink="/catalogo">← Volver al catálogo</a>
+
+    @if (vehiculo(); as v) {
+    <article class="ficha__contenido">
+        <img class="ficha__imagen" [src]="v.imagen" [alt]="v.marca + ' ' + v.modelo + ' de ' + v.anio" width="800"
+            height="600" />
+
+        <div class="ficha__info">
+            <span class="ficha__categoria">{{ v.categoria }}</span>
+            <h1 class="ficha__titulo">{{ v.marca }} {{ v.modelo }}</h1>
+
+            <h2 class="ficha__subtitulo">Ficha técnica</h2>
+            <dl class="ficha__datos">
+                <div class="ficha__dato">
+                    <dt class="ficha__etiqueta">Año</dt>
+                    <dd class="ficha__valor">{{ v.anio }}</dd>
+                </div>
+                <div class="ficha__dato">
+                    <dt class="ficha__etiqueta">Categoría</dt>
+                    <dd class="ficha__valor">{{ v.categoria }}</dd>
+                </div>
+                <div class="ficha__dato">
+                    <dt class="ficha__etiqueta">Potencia</dt>
+                    <dd class="ficha__valor">{{ v.potencia }} CV</dd>
+                </div>
+                <div class="ficha__dato">
+                    <dt class="ficha__etiqueta">País</dt>
+                    <dd class="ficha__valor">{{ v.pais }}</dd>
+                </div>
+            </dl>
+
+            <h2 class="ficha__subtitulo">Historial</h2>
+            <p class="ficha__historial">{{ v.historial }}</p>
+        </div>
+    </article>
+    } @else if (vehiculos().length > 0) {
+    <p>No existe ningún vehículo con ese número.</p>
+    } @else {
+    <p>Cargando ficha…</p>
+    }
+</section>

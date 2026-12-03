@@ -1,0 +1,90 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque BEM: .ficha
+.ficha {
+    @include contenedor;
+    padding-block: $espacio-lg;
+
+    &__volver {
+        display: inline-block;
+        margin-bottom: $espacio-lg;
+        font-weight: $peso-semi;
+        text-decoration: none;
+    }
+
+    // Móvil: foto encima de los datos. Tablet+: foto a la izquierda, datos a la derecha.
+    &__contenido {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $espacio-lg;
+
+        @include tablet {
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+        }
+    }
+
+    &__imagen {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        background-color: $color-cromo;
+        border-radius: $radio;
+        box-shadow: $sombra;
+    }
+
+    &__categoria {
+        display: inline-block;
+        margin-bottom: $espacio-sm;
+        padding: $espacio-xs $espacio-sm;
+        font-size: $texto-sm;
+        color: $color-blanco;
+        background-color: $color-burdeos;
+        border-radius: $radio;
+    }
+
+    &__subtitulo {
+        margin-top: $espacio-lg;
+        padding-bottom: $espacio-xs;
+        font-size: $texto-lg;
+        border-bottom: 2px solid $color-cuero;
+    }
+
+    &__datos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $espacio-md;
+        margin: 0;
+    }
+
+    &__etiqueta {
+        font-size: $texto-sm;
+        color: $color-gris;
+    }
+
+    &__valor {
+        margin: 0;
+        font-family: $fuente-datos;
+        font-size: $texto-lg;
+        font-weight: $peso-semi;
+        color: $color-verde;
+    }
+
+    &__enlace {
+        margin-top: $espacio-md;
+        padding: $espacio-sm $espacio-md;
+        font-weight: $peso-semi;
+        text-align: center;
+        text-decoration: none;
+        color: $color-crema;
+        background-color: $color-verde;
+        border-radius: $radio;
+        transition: background-color $transicion;
+
+        &:hover {
+            background-color: $color-verde-oscuro;
+        }
+    }
+}
