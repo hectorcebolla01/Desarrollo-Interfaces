@@ -1,8 +1,139 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Bloque BEM: .inicio
-.inicio {
+// ===== Bloque BEM: .portada (banner principal) =====
+.portada {
+  padding-block: $espacio-xl;
+  color: $color-crema;
+  background-color: $color-verde;
+  border-bottom: 4px solid $color-cuero;
+
+  // Sobre fondo verde, foco en crema
+  :focus-visible {
+    outline-color: $color-crema;
+  }
+
+  &__contenido {
+    @include contenedor;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $espacio-md;
+    text-align: center;
+  }
+
+  &__antetitulo {
+    margin: 0;
+    font-size: $texto-sm;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $color-cromo;
+  }
+
+  &__titulo {
+    max-width: 20ch; // como mucho unos 20 caracteres por línea
+    margin: 0;
+    color: $color-crema;
+  }
+
+  &__datos {
+    margin: 0;
+    font-family: $fuente-datos;
+    color: $color-cromo;
+  }
+
+  &__texto {
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  // Móvil: botones uno debajo de otro y a todo el ancho. Tablet+: en fila.
+  &__acciones {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+    width: 100%;
+    margin-top: $espacio-md;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: center;
+      width: auto;
+    }
+  }
+}
+
+// ===== Bloque BEM: .destacados =====
+.destacados {
   @include contenedor;
-  padding-block: $espacio-lg;
+  padding-top: $espacio-xl;
+
+  // 1 columna → 2 en tablet → 4 en escritorio
+  &__lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-md;
+    margin: 0 0 $espacio-lg;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include escritorio {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+// ===== Bloque BEM: .encuentro =====
+.encuentro {
+  @include contenedor;
+  padding-top: $espacio-xl;
+
+  // Móvil: datos encima del mapa. Tablet+: datos (1/3) a la izquierda y mapa (2/3) a la derecha.
+  &__contenido {
+    display: grid;
+    gap: $espacio-lg;
+
+    @include tablet {
+      grid-template-columns: 1fr 2fr;
+      align-items: start;
+    }
+  }
+
+  &__datos {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+    margin: 0;
+  }
+
+  &__etiqueta {
+    font-size: $texto-sm;
+    color: $color-gris;
+  }
+
+  &__valor {
+    margin: 0;
+    font-weight: $peso-semi;
+  }
+
+  &__mapa {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+  }
+
+  &__iframe {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 2px solid $color-cromo;
+    border-radius: $radio;
+  }
+
+  &__enlace {
+    font-size: $texto-sm;
+  }
 }

@@ -1,4 +1,66 @@
-<section class="inicio">
-  <h1 class="inicio__titulo">I Rally &amp; Concentración Histórica Classic Motor</h1>
-  <p class="inicio__intro">Página principal del evento.</p>
+<!-- 1. BANNER PRINCIPAL -->
+<section class="portada" aria-labelledby="titulo-portada">
+  <div class="portada__contenido">
+    <p class="portada__antetitulo">Classic Motor Club presenta</p>
+    <h1 class="portada__titulo" id="titulo-portada">
+      I Rally &amp; Concentración Histórica Classic Motor
+    </h1>
+    <p class="portada__datos">Sábado 15 de mayo de 2027 · Circuito del Jarama, Madrid</p>
+    <p class="portada__texto">
+      Una jornada de regularidad, elegancia y precisión para automóviles históricos.
+      Pilotos, copilotos y aficionados se reúnen para celebrar la historia del motor.
+    </p>
+    <div class="portada__acciones">
+      <a class="boton boton--acento" routerLink="/inscripcion">Inscribe tu vehículo</a>
+      <a class="boton boton--claro" routerLink="/catalogo">Ver participantes</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. VEHÍCULOS DESTACADOS -->
+<section class="destacados" aria-labelledby="titulo-destacados">
+  <h2 class="destacados__titulo" id="titulo-destacados">Vehículos destacados</h2>
+  <ul class="destacados__lista">
+    @for (vehiculo of destacados(); track vehiculo.id) {
+    <li class="destacados__item">
+      <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+    </li>
+    }
+  </ul>
+  <a class="boton boton--secundario" routerLink="/catalogo">Ver catálogo completo</a>
+</section>
+
+<!-- 3. PUNTO DE ENCUENTRO -->
+<section class="encuentro" aria-labelledby="titulo-encuentro">
+  <h2 class="encuentro__titulo" id="titulo-encuentro">Punto de encuentro</h2>
+  <div class="encuentro__contenido">
+    <dl class="encuentro__datos">
+      <div class="encuentro__dato">
+        <dt class="encuentro__etiqueta">Lugar</dt>
+        <dd class="encuentro__valor">Circuito del Jarama</dd>
+      </div>
+      <div class="encuentro__dato">
+        <dt class="encuentro__etiqueta">Localidad</dt>
+        <dd class="encuentro__valor">San Sebastián de los Reyes (Madrid)</dd>
+      </div>
+      <div class="encuentro__dato">
+        <dt class="encuentro__etiqueta">Recepción de participantes</dt>
+        <dd class="encuentro__valor">08:00 h</dd>
+      </div>
+      <div class="encuentro__dato">
+        <dt class="encuentro__etiqueta">Salida del primer vehículo</dt>
+        <dd class="encuentro__valor">09:30 h</dd>
+      </div>
+    </dl>
+
+    <div class="encuentro__mapa">
+      <iframe class="encuentro__iframe" title="Mapa del punto de encuentro: Circuito del Jarama"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.605%2C40.605%2C-3.565%2C40.630&layer=mapnik&marker=40.617%2C-3.585"
+        loading="lazy"></iframe>
+      <a class="encuentro__enlace" href="https://www.openstreetmap.org/?mlat=40.617&mlon=-3.585#map=15/40.617/-3.585"
+        target="_blank" rel="noopener">
+        Abrir el mapa en OpenStreetMap (se abre en una pestaña nueva)
+      </a>
+    </div>
+  </div>
 </section>

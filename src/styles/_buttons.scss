@@ -52,6 +52,19 @@
         }
     }
 
+    // Para fondos oscuros (banner)
+    &--claro {
+        color: $color-crema;
+        background-color: transparent;
+        border-color: $color-crema;
+
+        &:hover,
+        &.boton--hover {
+            color: $color-verde;
+            background-color: $color-crema;
+        }
+    }
+
     // ----- Estados comunes a todas las variantes -----
     &:focus-visible,
     &--foco {
