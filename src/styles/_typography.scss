@@ -1,0 +1,39 @@
+// =============================================
+// TIPOGRAFÍA · jerarquía de títulos y texto
+// =============================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+h1,
+h2,
+h3 {
+  margin: 0 0 $espacio-md;
+  font-family: $fuente-titulos;
+  font-weight: $peso-bold;
+  line-height: 1.2;
+  color: $color-verde;
+}
+
+h1 {
+  font-size: $texto-xl;
+
+  @include tablet {
+    font-size: $texto-xxl;
+  }
+}
+
+h2 {
+  font-size: $texto-lg;
+
+  @include tablet {
+    font-size: $texto-xl;
+  }
+}
+
+h3 {
+  font-size: $texto-lg;
+}
+
+p {
+  margin: 0 0 $espacio-md;
+}

@@ -1,0 +1,50 @@
+// =============================================
+// BASE · reset mínimo y estilos globales
+// =============================================
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $fuente-texto;
+  font-size: $texto-base;
+  line-height: 1.6;
+  color: $color-texto;
+  background-color: $color-crema;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: $color-verde;
+}
+
+// Indicador de foco para navegación con teclado (WCAG)
+:focus-visible {
+  outline: 3px solid $color-burdeos;
+  outline-offset: 3px;
+}
+
+// Enlace "Saltar al contenido" (solo visible al usar el teclado)
+.saltar {
+  position: absolute;
+  top: -100px;
+  left: $espacio-md;
+  z-index: 10;
+  padding: $espacio-sm $espacio-md;
+  background-color: $color-crema;
+  color: $color-verde;
+
+  &:focus {
+    top: $espacio-md;
+  }
+}

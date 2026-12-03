@@ -1,0 +1,38 @@
+// =============================================
+// MIXINS · media queries mobile-first y utilidades
+// Uso: @include tablet { ... }
+// =============================================
+@use 'variables' as *;
+
+// Desde 375px (móvil estándar)
+@mixin movil {
+  @media (min-width: $bp-movil) {
+    @content;
+  }
+}
+
+// Desde 768px (tablet)
+@mixin tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+// Desde 1440px (escritorio)
+@mixin escritorio {
+  @media (min-width: $bp-escritorio) {
+    @content;
+  }
+}
+
+// Caja centrada con ancho máximo
+@mixin contenedor {
+  width: 100%;
+  max-width: $ancho-max;
+  margin-inline: auto;
+  padding-inline: $espacio-md;
+
+  @include tablet {
+    padding-inline: $espacio-lg;
+  }
+}
