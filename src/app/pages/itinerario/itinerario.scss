@@ -1,8 +1,196 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Bloque BEM: .itinerario
+// ===== Bloque BEM: .itinerario (la página) =====
 .itinerario {
   @include contenedor;
   padding-block: $espacio-lg;
+
+  &__intro {
+    font-family: $fuente-datos;
+    color: $color-gris;
+  }
+
+  &__seccion {
+    margin-top: $espacio-xl;
+  }
+
+  &__subtitulo {
+    padding-bottom: $espacio-xs;
+    border-bottom: 2px solid $color-cuero;
+  }
+}
+
+// ===== Bloque BEM: .cronograma (línea de tiempo) =====
+.cronograma {
+  margin: 0;
+  padding: 0 0 0 $espacio-lg;
+  list-style: none;
+  border-left: 3px solid $color-cromo; // la línea vertical
+
+  &__item {
+    position: relative;
+    padding-bottom: $espacio-lg;
+
+    // El punto sobre la línea (verde por defecto = logística)
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.3em;
+      left: calc(-#{$espacio-lg} - 9px);
+      width: 15px;
+      height: 15px;
+      background-color: $color-verde;
+      border: 3px solid $color-crema;
+      border-radius: 50%;
+    }
+
+    &--competicion::before {
+      background-color: $color-burdeos;
+    }
+
+    &--social::before {
+      background-color: $color-cuero;
+    }
+  }
+
+  &__hora {
+    font-family: $fuente-datos;
+    font-weight: $peso-semi;
+    color: $color-burdeos;
+  }
+
+  &__titulo {
+    margin: $espacio-xs 0 0;
+    font-size: $texto-lg;
+  }
+
+  &__tipo {
+    font-size: $texto-sm;
+    color: $color-gris;
+  }
+
+  &__descripcion {
+    margin: $espacio-xs 0 0;
+  }
+}
+
+// ===== Bloque BEM: .ruta (mapa + etapas) =====
+.ruta {
+  // Móvil: mapa encima de la lista. Tablet+: mapa (3/5) a la izquierda y lista (2/5) a la derecha.
+  display: grid;
+  gap: $espacio-lg;
+
+  @include tablet {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+
+  // --- El SVG ---
+  &__mapa {
+    width: 100%;
+    background-color: $color-blanco;
+    border: 2px solid $color-cromo;
+    border-radius: $radio;
+  }
+
+  &__linea {
+    fill: none;
+    stroke: $color-cuero;
+    stroke-width: 0.6;
+    stroke-dasharray: 2 1; // discontinua
+  }
+
+  &__tramo {
+    stroke: $color-burdeos;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  &__punto {
+    fill: $color-verde;
+  }
+
+  &__nombre {
+    font-family: $fuente-texto;
+    font-size: 3px;
+    fill: $color-texto;
+  }
+
+  // --- Lista de etapas ---
+  &__etapas {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__etapa {
+    display: flex;
+    align-items: center;
+    gap: $espacio-sm;
+    width: 100%;
+    padding: $espacio-sm;
+    font: inherit;
+    text-align: left;
+    color: $color-texto;
+    background-color: $color-blanco;
+    border: 2px solid $color-cromo;
+    border-radius: $radio;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $color-verde;
+    }
+
+    &--activa,
+    &--activa:hover {
+      border-color: $color-burdeos;
+    }
+  }
+
+  &__numero {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    font-family: $fuente-datos;
+    color: $color-crema;
+    background-color: $color-verde;
+    border-radius: 50%;
+  }
+
+  // --- Detalle ---
+  &__detalle {
+    margin-top: $espacio-md;
+    padding: $espacio-md;
+    background-color: $color-blanco;
+    border-left: 4px solid $color-burdeos;
+  }
+
+  &__detalle-titulo {
+    font-size: $texto-base;
+  }
+
+  &__datos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $espacio-sm;
+    margin: 0;
+  }
+
+  &__etiqueta {
+    font-size: $texto-sm;
+    color: $color-gris;
+  }
+
+  &__valor {
+    margin: 0;
+    font-family: $fuente-datos;
+    font-weight: $peso-semi;
+  }
 }

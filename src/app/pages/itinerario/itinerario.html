@@ -1,4 +1,99 @@
 <section class="itinerario">
   <h1 class="itinerario__titulo">Itinerario y programa oficial</h1>
-  <p class="itinerario__intro">Cronograma de la jornada y etapas de la ruta.</p>
+  <p class="itinerario__intro">
+    Sábado 15 de mayo de 2027 · {{ itinerario().etapas.length }} etapas · {{ distanciaTotal() }} km
+  </p>
+
+  <!-- ===== 1. CRONOGRAMA ===== -->
+  <section class="itinerario__seccion" aria-labelledby="titulo-programa">
+    <h2 class="itinerario__subtitulo" id="titulo-programa">Programa de la jornada</h2>
+
+    <ol class="cronograma">
+      @for (actividad of itinerario().actividades; track actividad.hora) {
+      <li class="cronograma__item cronograma__item--{{ actividad.tipo }}">
+        <time class="cronograma__hora" [attr.datetime]="actividad.hora">{{ actividad.hora }}</time>
+        <h3 class="cronograma__titulo">{{ actividad.titulo }}</h3>
+        <span class="cronograma__tipo">{{ nombresTipo[actividad.tipo] }}</span>
+        <p class="cronograma__descripcion">{{ actividad.descripcion }}</p>
+      </li>
+      }
+    </ol>
+  </section>
+
+  <!-- ===== 2. MAPA DE ETAPAS ===== -->
+  <section class="itinerario__seccion" aria-labelledby="titulo-etapas">
+    <h2 class="itinerario__subtitulo" id="titulo-etapas">Etapas de la ruta</h2>
+
+    <div class="ruta">
+      <!-- Mapa esquemático dibujado con SVG -->
+      <svg class="ruta__mapa" viewBox="0 0 100 70" role="img" aria-labelledby="titulo-mapa">
+        <title id="titulo-mapa">
+          Mapa esquemático de la ruta: Jarama, Talamanca, Torrelaguna, Rascafría, Miraflores y regreso al Jarama
+        </title>
+
+        <!-- Toda la ruta (línea discontinua) -->
+        <polyline class="ruta__linea" [attr.points]="puntosRuta()" />
+
+        <!-- El tramo de la etapa elegida (resaltado) -->
+        @if (tramoSeleccionado(); as tramo) {
+        <line class="ruta__tramo" [attr.x1]="tramo.desde.x" [attr.y1]="tramo.desde.y" [attr.x2]="tramo.hasta.x"
+          [attr.y2]="tramo.hasta.y" />
+        }
+
+        <!-- Los pueblos (sin repetir el último, que es otra vez el Jarama) -->
+        @for (punto of itinerario().puntos; track $index) {
+        @if (!$last) {
+        <circle class="ruta__punto" [attr.cx]="punto.x" [attr.cy]="punto.y" r="1.6" />
+        <text class="ruta__nombre" [attr.x]="punto.x + 3" [attr.y]="punto.y + 1">{{ punto.nombre }}</text>
+        }
+        }
+      </svg>
+
+      <!-- Lista de etapas: al pulsar, cambia el signal -->
+      <div class="ruta__panel">
+        <ol class="ruta__etapas">
+          @for (etapa of itinerario().etapas; track etapa.numero) {
+          <li>
+            <button class="ruta__etapa" type="button" [class.ruta__etapa--activa]="etapa.numero === etapaSeleccionada()"
+              [attr.aria-pressed]="etapa.numero === etapaSeleccionada()" (click)="seleccionarEtapa(etapa.numero)">
+              <span class="ruta__numero">{{ etapa.numero }}</span>
+              {{ etapa.nombre }}
+            </button>
+          </li>
+          }
+        </ol>
+
+        <!-- Detalle de la etapa elegida -->
+        @if (etapaActual(); as etapa) {
+        <div class="ruta__detalle" aria-live="polite">
+          <h3 class="ruta__detalle-titulo">Etapa {{ etapa.numero }}: {{ etapa.nombre }}</h3>
+          <dl class="ruta__datos">
+            <div>
+              <dt class="ruta__etiqueta">Tipo</dt>
+              <dd class="ruta__valor">{{ etapa.tipo }}</dd>
+            </div>
+            <div>
+              <dt class="ruta__etiqueta">Distancia</dt>
+              <dd class="ruta__valor">{{ etapa.distancia }} km</dd>
+            </div>
+            <div>
+              <dt class="ruta__etiqueta">Velocidad media</dt>
+              <dd class="ruta__valor">
+                @if (etapa.velocidadMedia) {
+                {{ etapa.velocidadMedia }} km/h
+                } @else {
+                Libre
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="ruta__etiqueta">Salida</dt>
+              <dd class="ruta__valor">{{ etapa.hora }} h</dd>
+            </div>
+          </dl>
+        </div>
+        }
+      </div>
+    </div>
+  </section>
 </section>
