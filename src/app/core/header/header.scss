@@ -89,5 +89,10 @@
       font-weight: $peso-semi;
       border-bottom-color: $color-cuero;
     }
+
+    &--privado {
+      color: $color-cromo;
+      font-style: italic;
+    }
   }
 }

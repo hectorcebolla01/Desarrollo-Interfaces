@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { InscripcionesService } from '../../services/inscripciones.service';
 
 @Component({
   selector: 'app-inscripcion',
@@ -10,6 +11,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 export class Inscripcion {
   // FormBuilder: la herramienta de Angular para crear formularios (otra "taquilla")
   private fb = inject(FormBuilder);
+
+  private inscripcionesService = inject(InscripcionesService);
 
   // Signal: true cuando el formulario se ha enviado correctamente
   enviado = signal(false);
@@ -35,14 +38,15 @@ export class Inscripcion {
   }
 
   enviar() {
-    // Si hay errores: marcamos todo como "tocado" para que se vean todos los mensajes
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       return;
     }
 
-    // Si todo está bien: aquí se enviaría a un servidor. Lo mostramos en la consola.
-    console.log('Inscripción enviada:', this.formulario.getRawValue());
+    // Separamos aceptaNormas (no hace falta guardarlo) del resto de datos
+    const { aceptaNormas, ...datos } = this.formulario.getRawValue();
+    this.inscripcionesService.agregar(datos);
+
     this.enviado.set(true);
   }
 

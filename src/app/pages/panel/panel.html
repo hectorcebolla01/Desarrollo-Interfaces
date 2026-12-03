@@ -9,5 +9,42 @@
         </button>
     </div>
 
-    <p>Aquí aparecerán las inscripciones recibidas (paso 11c-2).</p>
+    <h2 class="panel__subtitulo">
+        Inscripciones recibidas ({{ inscripcionesService.total() }})
+    </h2>
+
+    @if (inscripcionesService.total() > 0) {
+    <div class="panel__tabla-contenedor">
+        <table class="tabla">
+            <caption class="tabla__leyenda">Lista de vehículos inscritos en esta sesión</caption>
+            <thead>
+                <tr>
+                    <th class="tabla__celda tabla__celda--cabecera" scope="col">#</th>
+                    <th class="tabla__celda tabla__celda--cabecera" scope="col">Hora</th>
+                    <th class="tabla__celda tabla__celda--cabecera" scope="col">Participante</th>
+                    <th class="tabla__celda tabla__celda--cabecera" scope="col">Vehículo</th>
+                    <th class="tabla__celda tabla__celda--cabecera" scope="col">Año</th>
+                    <th class="tabla__celda tabla__celda--cabecera" scope="col">Categoría</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (solicitud of inscripcionesService.inscripciones(); track solicitud.id) {
+                <tr class="tabla__fila">
+                    <td class="tabla__celda tabla__celda--dato">{{ solicitud.id }}</td>
+                    <td class="tabla__celda tabla__celda--dato">{{ solicitud.fecha | date: 'HH:mm' }}</td>
+                    <td class="tabla__celda">{{ solicitud.nombre }}<br />{{ solicitud.email }}</td>
+                    <td class="tabla__celda">{{ solicitud.marca }} {{ solicitud.modelo }}</td>
+                    <td class="tabla__celda tabla__celda--dato">{{ solicitud.anio }}</td>
+                    <td class="tabla__celda">{{ solicitud.categoria }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    } @else {
+    <p class="panel__vacio">
+        Todavía no hay inscripciones.
+        <a routerLink="/inscripcion">Prueba a enviar una desde el formulario</a>.
+    </p>
+    }
 </section>

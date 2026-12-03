@@ -1,0 +1,77 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque BEM: .panel
+.panel {
+    @include contenedor;
+    padding-block: $espacio-lg;
+
+    &__cabecera {
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-md;
+        margin-bottom: $espacio-lg;
+
+        @include tablet {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    &__saludo {
+        margin: 0;
+        color: $color-gris;
+    }
+
+    &__subtitulo {
+        padding-bottom: $espacio-xs;
+        border-bottom: 2px solid $color-cuero;
+    }
+
+    // En móvil la tabla no cabe: se desplaza horizontalmente DENTRO de su caja
+    &__tabla-contenedor {
+        overflow-x: auto;
+        background-color: $color-blanco;
+        border: 1px solid $color-cromo;
+        border-radius: $radio;
+    }
+
+    &__vacio {
+        color: $color-gris;
+    }
+}
+
+// Bloque BEM: .tabla
+.tabla {
+    width: 100%;
+    border-collapse: collapse; // une los bordes de las celdas
+
+    &__leyenda {
+        padding: $espacio-sm;
+        font-size: $texto-sm;
+        text-align: left;
+        color: $color-gris;
+    }
+
+    &__fila:nth-child(even) {
+        background-color: $color-crema; // filas alternas ("cebra")
+    }
+
+    &__celda {
+        padding: $espacio-sm $espacio-md;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid $color-cromo;
+
+        &--cabecera {
+            font-size: $texto-sm;
+            color: $color-crema;
+            background-color: $color-verde;
+        }
+
+        &--dato {
+            font-family: $fuente-datos;
+        }
+    }
+}
