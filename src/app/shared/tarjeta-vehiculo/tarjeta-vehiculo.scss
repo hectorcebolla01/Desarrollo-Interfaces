@@ -13,6 +13,16 @@
     box-shadow: $sombra;
     transition: transform $transicion;
 
+    &__imagen {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3; // todas las fotos con la misma proporción
+        object-fit: cover; // recorta la foto para llenar el hueco sin deformarla
+        margin-bottom: $espacio-md;
+        background-color: $color-cromo; // color de fondo mientras carga
+        border-radius: $radio;
+    }
+
     &:hover {
         transform: translateY(-4px); // se eleva un poco al pasar el ratón
     }
