@@ -1,0 +1,110 @@
+[
+    {
+        "id": 1,
+        "marca": "Bentley",
+        "modelo": "4½ Litre",
+        "anio": 1929,
+        "categoria": "Preguerra",
+        "potencia": 110,
+        "pais": "Reino Unido",
+        "historial": "Uno de los coches de los famosos 'Bentley Boys', que dominaron Le Mans a finales de los años 20.",
+        "imagen": "images/vehiculos/bentley-4-5.jpg",
+        "destacado": true
+    },
+    {
+        "id": 2,
+        "marca": "Mercedes-Benz",
+        "modelo": "300 SL",
+        "anio": 1955,
+        "categoria": "Clásico",
+        "potencia": 215,
+        "pais": "Alemania",
+        "historial": "Famoso por sus puertas de ala de gaviota. Deriva del modelo de competición que ganó Le Mans en 1952.",
+        "imagen": "images/vehiculos/mercedes-300-sl.jpg",
+        "destacado": true
+    },
+    {
+        "id": 3,
+        "marca": "Porsche",
+        "modelo": "356 A",
+        "anio": 1957,
+        "categoria": "Clásico",
+        "potencia": 60,
+        "pais": "Alemania",
+        "historial": "El primer modelo de serie de Porsche, ligero y ágil, muy popular en pruebas de regularidad.",
+        "imagen": "images/vehiculos/porsche-356.jpg",
+        "destacado": false
+    },
+    {
+        "id": 4,
+        "marca": "Jaguar",
+        "modelo": "E-Type",
+        "anio": 1961,
+        "categoria": "Clásico",
+        "potencia": 265,
+        "pais": "Reino Unido",
+        "historial": "Presentado en el Salón de Ginebra de 1961, está considerado uno de los coches más bonitos de la historia.",
+        "imagen": "images/vehiculos/jaguar-e-type.jpg",
+        "destacado": true
+    },
+    {
+        "id": 5,
+        "marca": "Austin",
+        "modelo": "Mini Cooper S",
+        "anio": 1964,
+        "categoria": "Clásico",
+        "potencia": 76,
+        "pais": "Reino Unido",
+        "historial": "Pequeño pero ganador: un Mini Cooper S venció en el Rally de Montecarlo de 1964.",
+        "imagen": "images/vehiculos/mini-cooper-s.jpg",
+        "destacado": false
+    },
+    {
+        "id": 6,
+        "marca": "SEAT",
+        "modelo": "600 D",
+        "anio": 1965,
+        "categoria": "Clásico",
+        "potencia": 25,
+        "pais": "España",
+        "historial": "Símbolo de la motorización de España en los años 60. Este ejemplar conserva su pintura original.",
+        "imagen": "images/vehiculos/seat-600.jpg",
+        "destacado": false
+    },
+    {
+        "id": 7,
+        "marca": "Alfa Romeo",
+        "modelo": "Giulia Sprint GT",
+        "anio": 1965,
+        "categoria": "Clásico",
+        "potencia": 106,
+        "pais": "Italia",
+        "historial": "Carrocería de Bertone diseñada por Giorgetto Giugiaro. Un deportivo de cuatro plazas muy equilibrado.",
+        "imagen": "images/vehiculos/alfa-giulia-sprint-gt.jpg",
+        "destacado": false
+    },
+    {
+        "id": 8,
+        "marca": "Ford",
+        "modelo": "Escort RS2000 Mk1",
+        "anio": 1973,
+        "categoria": "Youngtimer",
+        "potencia": 100,
+        "pais": "Reino Unido",
+        "historial": "El Escort fue uno de los reyes de los rallyes en los años 70 gracias a su sencillez y fiabilidad.",
+        "imagen": "images/vehiculos/ford-escort-rs2000.jpg",
+        "destacado": false
+    },
+    {
+        "id": 9,
+        "marca": "Lancia",
+        "modelo": "Stratos HF",
+        "anio": 1974,
+        "categoria": "Youngtimer",
+        "potencia": 190,
+        "pais": "Italia",
+        "historial": "Diseñado para ganar rallyes: fue campeón del mundo de marcas en 1974, 1975 y 1976.",
+        "imagen": "images/vehiculos/lancia-stratos.jpg",
+        "destacado": true
+    }
+]
