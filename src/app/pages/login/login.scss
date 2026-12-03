@@ -1,0 +1,38 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque BEM: .login
+.login {
+    @include contenedor;
+    max-width: 480px;
+    padding-block: $espacio-xl;
+
+    &__intro {
+        color: $color-gris;
+    }
+
+    &__formulario {
+        display: flex;
+        flex-direction: column;
+        gap: $espacio-md;
+        padding: $espacio-lg;
+        background-color: $color-blanco;
+        border: 1px solid $color-cromo;
+        border-top: 4px solid $color-verde;
+        border-radius: $radio;
+    }
+
+    &__alerta {
+        margin: 0;
+        padding: $espacio-sm $espacio-md;
+        color: $color-error;
+        background-color: $color-crema;
+        border-left: 4px solid $color-error;
+    }
+
+    &__nota {
+        margin-top: $espacio-md;
+        font-size: $texto-sm;
+        color: $color-gris;
+    }
+}

@@ -1,0 +1,13 @@
+<section class="panel">
+    <div class="panel__cabecera">
+        <div>
+            <h1 class="panel__titulo">Panel de organización</h1>
+            <p class="panel__saludo">Sesión iniciada como <strong>{{ auth.usuario() }}</strong>.</p>
+        </div>
+        <button class="boton boton--secundario" type="button" (click)="cerrarSesion()">
+            Cerrar sesión
+        </button>
+    </div>
+
+    <p>Aquí aparecerán las inscripciones recibidas (paso 11c-2).</p>
+</section>

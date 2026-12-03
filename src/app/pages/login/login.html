@@ -1,0 +1,37 @@
+<section class="login">
+    <h1 class="login__titulo">Acceso organización</h1>
+    <p class="login__intro">Zona privada para el equipo del Classic Motor Club.</p>
+
+    <form class="login__formulario" [formGroup]="formulario" (ngSubmit)="entrar()" novalidate>
+        <div class="campo">
+            <label class="campo__etiqueta" for="usuario">Usuario</label>
+            <input class="campo__input" id="usuario" type="text" formControlName="usuario" autocomplete="username"
+                [class.campo__input--error]="tieneError('usuario')" [attr.aria-invalid]="tieneError('usuario')"
+                [attr.aria-describedby]="tieneError('usuario') ? 'usuario-error' : null" />
+            @if (tieneError('usuario')) {
+            <p class="campo__error" id="usuario-error">El usuario es obligatorio.</p>
+            }
+        </div>
+
+        <div class="campo">
+            <label class="campo__etiqueta" for="clave">Contraseña</label>
+            <input class="campo__input" id="clave" type="password" formControlName="clave"
+                autocomplete="current-password" [class.campo__input--error]="tieneError('clave')"
+                [attr.aria-invalid]="tieneError('clave')"
+                [attr.aria-describedby]="tieneError('clave') ? 'clave-error' : null" />
+            @if (tieneError('clave')) {
+            <p class="campo__error" id="clave-error">La contraseña es obligatoria.</p>
+            }
+        </div>
+
+        @if (errorCredenciales()) {
+        <p class="login__alerta" role="alert">Usuario o contraseña incorrectos.</p>
+        }
+
+        <button class="boton boton--primario" type="submit">Entrar</button>
+    </form>
+
+    <p class="login__nota">
+        <strong>Demo:</strong> usuario <code>organizacion</code> · contraseña <code>classic2027</code>
+    </p>
+</section>

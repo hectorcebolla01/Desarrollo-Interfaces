@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Inicio } from './pages/inicio/inicio';
+import { authGuard } from './guards/auth.guard';
 
 // Inicio: carga normal (es la primera página, la queremos al momento).
 // Catálogo: lo pasaremos a loadChildren en el paso 11b.
@@ -26,6 +27,18 @@ export const routes: Routes = [
     path: 'guia-estilo',
     loadComponent: () => import('./pages/guia-estilo/guia-estilo').then((m) => m.GuiaEstilo),
     title: 'Guía de estilo | Classic Motor',
+  },
+
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+    title: 'Acceso | Classic Motor',
+  },
+  {
+    path: 'panel',
+    loadComponent: () => import('./pages/panel/panel').then((m) => m.Panel),
+    canActivate: [authGuard], // ← el portero
+    title: 'Panel | Classic Motor',
   },
 
   { path: '**', redirectTo: '' },
