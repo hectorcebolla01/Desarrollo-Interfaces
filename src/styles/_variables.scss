@@ -5,16 +5,16 @@
 // =============================================
 
 // ---------- Colores ----------
-$color-verde: #004225;        // British Racing Green (color principal)
+$color-verde: #004225; // British Racing Green (color principal)
 $color-verde-oscuro: #002a17; // hover del verde
-$color-burdeos: #6d1a2a;      // color secundario / acentos
+$color-burdeos: #6d1a2a; // color secundario / acentos
 $color-burdeos-oscuro: #4a111c;
-$color-cuero: #8b5a2b;        // detalles, bordes, iconos
-$color-crema: #f4ede0;        // fondo general
-$color-cromo: #c9cccf;        // líneas y separadores "cromados"
-$color-texto: #1c1c1c;        // texto principal
+$color-cuero: #8b5a2b; // detalles, bordes, iconos
+$color-crema: #f4ede0; // fondo general
+$color-cromo: #c9cccf; // líneas y separadores "cromados"
+$color-texto: #1c1c1c; // texto principal
 $color-blanco: #ffffff;
-$color-gris: #6b6b6b;         // texto secundario y estado deshabilitado
+$color-gris: #6b6b6b; // texto secundario y estado deshabilitado
 $color-error: #a4161a;
 $color-exito: #2d6a4f;
 
@@ -23,11 +23,11 @@ $fuente-titulos: 'Playfair Display', Georgia, serif;
 $fuente-texto: 'Inter', system-ui, sans-serif;
 $fuente-datos: 'JetBrains Mono', 'Courier New', monospace;
 
-$texto-sm: 0.875rem;  // 14px
-$texto-base: 1rem;    // 16px
-$texto-lg: 1.25rem;   // 20px
-$texto-xl: 1.75rem;   // 28px
-$texto-xxl: 2.5rem;   // 40px
+$texto-sm: 0.875rem; // 14px
+$texto-base: 1rem; // 16px
+$texto-lg: 1.25rem; // 20px
+$texto-xl: 1.75rem; // 28px
+$texto-xxl: 2.5rem; // 40px
 
 $peso-normal: 400;
 $peso-semi: 600;
@@ -35,10 +35,10 @@ $peso-bold: 700;
 
 // ---------- Espaciados (escala de 8px) ----------
 $espacio-xs: 0.25rem; // 4px
-$espacio-sm: 0.5rem;  // 8px
-$espacio-md: 1rem;    // 16px
-$espacio-lg: 2rem;    // 32px
-$espacio-xl: 4rem;    // 64px
+$espacio-sm: 0.5rem; // 8px
+$espacio-md: 1rem; // 16px
+$espacio-lg: 2rem; // 32px
+$espacio-xl: 4rem; // 64px
 
 // ---------- Puntos de ruptura (mobile-first) ----------
 $bp-movil: 375px;
@@ -50,3 +50,25 @@ $ancho-max: 1200px;
 $radio: 4px;
 $sombra: 0 2px 8px rgba(0, 0, 0, 0.15);
 $transicion: 0.2s ease;
+
+// ---------- Mapas (los recorre la guía de estilo) ----------
+// Un mapa es una lista de parejas nombre → valor.
+// Si cambias un color arriba, la guía de estilo se actualiza sola.
+$paleta: (
+    'verde': $color-verde,
+    'verde-oscuro': $color-verde-oscuro,
+    'burdeos': $color-burdeos,
+    'cuero': $color-cuero,
+    'crema': $color-crema,
+    'cromo': $color-cromo,
+    'texto': $color-texto,
+    'gris': $color-gris,
+);
+
+$espacios: (
+    'xs': $espacio-xs,
+    'sm': $espacio-sm,
+    'md': $espacio-md,
+    'lg': $espacio-lg,
+    'xl': $espacio-xl,
+);

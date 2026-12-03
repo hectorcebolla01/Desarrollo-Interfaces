@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+// =============================================
+// COMPONENTE BASE: campo de formulario
+// <div class="campo">
+//   <label class="campo__etiqueta">…</label>
+//   <input class="campo__input">
+//   <p class="campo__error">…</p>
+// </div>
+// =============================================
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+
+    &__etiqueta {
+        font-size: $texto-sm;
+        font-weight: $peso-semi;
+    }
+
+    &__input {
+        padding: $espacio-sm $espacio-md;
+        font: inherit;
+        color: $color-texto;
+        background-color: $color-blanco;
+        border: 1px solid $color-cuero;
+        border-radius: $radio;
+
+        &--error {
+            border: 2px solid $color-error;
+        }
+    }
+
+    &__error {
+        margin: 0;
+        font-size: $texto-sm;
+        color: $color-error;
+    }
+}

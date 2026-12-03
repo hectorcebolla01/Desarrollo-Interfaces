@@ -1,0 +1,76 @@
+@use 'variables' as *;
+
+// =============================================
+// COMPONENTE BASE: botón
+// Uso: <button class="boton boton--primario">
+// Los modificadores --hover, --foco y --pulsado
+// solo sirven para mostrar los estados en la guía.
+// =============================================
+.boton {
+    display: inline-block;
+    padding: $espacio-sm $espacio-lg;
+    font-family: $fuente-texto;
+    font-size: $texto-base;
+    font-weight: $peso-semi;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: $radio;
+    cursor: pointer;
+    transition: background-color $transicion, color $transicion, transform $transicion;
+
+    // ----- Variantes -----
+    &--primario {
+        color: $color-crema;
+        background-color: $color-verde;
+
+        &:hover,
+        &.boton--hover {
+            background-color: $color-verde-oscuro;
+        }
+    }
+
+    &--secundario {
+        color: $color-verde;
+        background-color: transparent;
+        border-color: $color-verde;
+
+        &:hover,
+        &.boton--hover {
+            color: $color-crema;
+            background-color: $color-verde;
+        }
+    }
+
+    &--acento {
+        color: $color-blanco;
+        background-color: $color-burdeos;
+
+        &:hover,
+        &.boton--hover {
+            background-color: $color-burdeos-oscuro;
+        }
+    }
+
+    // ----- Estados comunes a todas las variantes -----
+    &:focus-visible,
+    &--foco {
+        outline: 3px solid $color-burdeos;
+        outline-offset: 3px;
+    }
+
+    &:active,
+    &--pulsado {
+        transform: translateY(2px); // se "hunde" un poco
+    }
+
+    // Va al final para que gane a los :hover de las variantes
+    &:disabled,
+    &--deshabilitado {
+        color: $color-gris;
+        background-color: $color-cromo;
+        border-color: $color-cromo;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
