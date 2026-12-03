@@ -1,0 +1,120 @@
+{
+    "actividades": [
+        {
+            "hora": "08:00",
+            "titulo": "Recepción y verificaciones técnicas",
+            "descripcion": "Llegada de participantes al Paddock del Jarama, entrega de dorsales y revisión de los vehículos.",
+            "tipo": "logistica"
+        },
+        {
+            "hora": "09:00",
+            "titulo": "Briefing de pilotos",
+            "descripcion": "Explicación de la ruta, normas de regularidad y entrega del road book.",
+            "tipo": "logistica"
+        },
+        {
+            "hora": "09:30",
+            "titulo": "Salida del primer vehículo",
+            "descripcion": "Los coches salen de minuto en minuto por orden de dorsal.",
+            "tipo": "competicion"
+        },
+        {
+            "hora": "12:30",
+            "titulo": "Reagrupamiento y comida",
+            "descripcion": "Parada en Rascafría, junto al Monasterio de El Paular.",
+            "tipo": "social"
+        },
+        {
+            "hora": "14:30",
+            "titulo": "Reanudación del rally",
+            "descripcion": "Tramo de regularidad por el Puerto de la Morcuera.",
+            "tipo": "competicion"
+        },
+        {
+            "hora": "16:30",
+            "titulo": "Llegada y exposición estática",
+            "descripcion": "Los vehículos quedan expuestos en el Paddock para el público.",
+            "tipo": "social"
+        },
+        {
+            "hora": "18:00",
+            "titulo": "Entrega de trofeos",
+            "descripcion": "Premios a la mejor regularidad, al vehículo más elegante y al más veterano.",
+            "tipo": "social"
+        }
+    ],
+    "puntos": [
+        {
+            "nombre": "Jarama",
+            "x": 55,
+            "y": 60
+        },
+        {
+            "nombre": "Talamanca",
+            "x": 68,
+            "y": 42
+        },
+        {
+            "nombre": "Torrelaguna",
+            "x": 70,
+            "y": 24
+        },
+        {
+            "nombre": "Rascafría",
+            "x": 22,
+            "y": 12
+        },
+        {
+            "nombre": "Miraflores",
+            "x": 30,
+            "y": 38
+        },
+        {
+            "nombre": "Jarama",
+            "x": 55,
+            "y": 60
+        }
+    ],
+    "etapas": [
+        {
+            "numero": 1,
+            "nombre": "Jarama – Talamanca",
+            "tipo": "Enlace",
+            "distancia": 25,
+            "velocidadMedia": null,
+            "hora": "09:30"
+        },
+        {
+            "numero": 2,
+            "nombre": "Talamanca – Torrelaguna",
+            "tipo": "Regularidad",
+            "distancia": 16,
+            "velocidadMedia": 48,
+            "hora": "10:10"
+        },
+        {
+            "numero": 3,
+            "nombre": "Torrelaguna – Rascafría",
+            "tipo": "Regularidad",
+            "distancia": 48,
+            "velocidadMedia": 45,
+            "hora": "10:45"
+        },
+        {
+            "numero": 4,
+            "nombre": "Rascafría – Miraflores",
+            "tipo": "Regularidad",
+            "distancia": 30,
+            "velocidadMedia": 45,
+            "hora": "14:30"
+        },
+        {
+            "numero": 5,
+            "nombre": "Miraflores – Jarama",
+            "tipo": "Enlace",
+            "distancia": 32,
+            "velocidadMedia": null,
+            "hora": "15:30"
+        }
+    ]
+}
