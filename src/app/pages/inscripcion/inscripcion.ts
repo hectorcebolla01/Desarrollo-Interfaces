@@ -19,6 +19,13 @@ export class Inscripcion {
     nombre: ['', [Validators.required, Validators.minLength(3)]],
     email: ['', [Validators.required, Validators.email]],
     telefono: ['', [Validators.required, Validators.pattern(/^[6789]\d{8}$/)]],
+    marca: ['', [Validators.required]],
+    modelo: ['', [Validators.required]],
+    anio: ['', [Validators.required, Validators.min(1900), Validators.max(1990)]],
+    categoria: ['', [Validators.required]],
+    matricula: ['', [Validators.required, Validators.pattern(/^[A-Z0-9-]{4,10}$/i)]],
+    aceptaNormas: [false, Validators.requiredTrue],
+
   });
 
   // ¿Hay que mostrar el error de este campo? Solo si es inválido Y ya se ha tocado.

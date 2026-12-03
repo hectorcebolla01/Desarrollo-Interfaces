@@ -7,6 +7,18 @@
   max-width: 760px; // un formulario estrecho se lee mejor
   padding-block: $espacio-lg;
 
+  &__casilla {
+    display: flex;
+    align-items: center;
+    gap: $espacio-sm;
+
+    input {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: $color-verde; // el color de la marca ✓
+    }
+  }
+
   &__intro {
     color: $color-gris;
   }

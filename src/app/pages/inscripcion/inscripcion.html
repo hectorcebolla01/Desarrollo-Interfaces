@@ -5,8 +5,11 @@
   <!-- MENSAJE DE ÉXITO -->
   <div class="inscripcion__exito" role="status">
     <h2 class="inscripcion__exito-titulo">¡Inscripción recibida!</h2>
-    <p>Gracias, {{ formulario.controls.nombre.value }}. Te enviaremos la confirmación a
-      {{ formulario.controls.email.value }}.</p>
+    <p>
+      Gracias, {{ formulario.controls.nombre.value }}. Tu
+      {{ formulario.controls.marca.value }} {{ formulario.controls.modelo.value }} ya está en la lista.
+      Te enviaremos la confirmación a {{ formulario.controls.email.value }}.
+    </p>
     <button class="boton boton--secundario" type="button" (click)="nuevaInscripcion()">
       Inscribir otro vehículo
     </button>
@@ -16,6 +19,7 @@
   <p class="inscripcion__intro">Todos los campos son obligatorios.</p>
 
   <form class="inscripcion__formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <!-- ================= PARTICIPANTE ================= -->
     <fieldset class="inscripcion__grupo">
       <legend class="inscripcion__leyenda">Datos del participante</legend>
 
@@ -70,6 +74,96 @@
         }
       </div>
     </fieldset>
+
+    <!-- ================= VEHÍCULO (NUEVO) ================= -->
+    <fieldset class="inscripcion__grupo">
+      <legend class="inscripcion__leyenda">Datos del vehículo</legend>
+
+      <!-- MARCA -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="marca">Marca</label>
+        <input class="campo__input" id="marca" type="text" formControlName="marca" placeholder="Ej.: Jaguar"
+          [class.campo__input--error]="tieneError('marca')" [attr.aria-invalid]="tieneError('marca')"
+          [attr.aria-describedby]="tieneError('marca') ? 'marca-error' : null" />
+        @if (tieneError('marca')) {
+        <p class="campo__error" id="marca-error">La marca es obligatoria.</p>
+        }
+      </div>
+
+      <!-- MODELO -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="modelo">Modelo</label>
+        <input class="campo__input" id="modelo" type="text" formControlName="modelo" placeholder="Ej.: E-Type"
+          [class.campo__input--error]="tieneError('modelo')" [attr.aria-invalid]="tieneError('modelo')"
+          [attr.aria-describedby]="tieneError('modelo') ? 'modelo-error' : null" />
+        @if (tieneError('modelo')) {
+        <p class="campo__error" id="modelo-error">El modelo es obligatorio.</p>
+        }
+      </div>
+
+      <!-- AÑO -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="anio">Año de fabricación</label>
+        <input class="campo__input" id="anio" type="number" formControlName="anio" min="1900" max="1990"
+          placeholder="Ej.: 1961" [class.campo__input--error]="tieneError('anio')"
+          [attr.aria-invalid]="tieneError('anio')" [attr.aria-describedby]="tieneError('anio') ? 'anio-error' : null" />
+        @if (tieneError('anio')) {
+        <p class="campo__error" id="anio-error">
+          @if (formulario.controls.anio.hasError('required')) {
+          El año es obligatorio.
+          } @else {
+          El año debe estar entre 1900 y 1990.
+          }
+        </p>
+        }
+      </div>
+
+      <!-- CATEGORÍA -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="categoria">Categoría</label>
+        <select class="campo__input" id="categoria" formControlName="categoria"
+          [class.campo__input--error]="tieneError('categoria')" [attr.aria-invalid]="tieneError('categoria')"
+          [attr.aria-describedby]="tieneError('categoria') ? 'categoria-error' : null">
+          <option value="" disabled>Elige una categoría</option>
+          <option value="Preguerra">Preguerra (hasta 1945)</option>
+          <option value="Clásico">Clásico (1946–1969)</option>
+          <option value="Youngtimer">Youngtimer (1970–1990)</option>
+        </select>
+        @if (tieneError('categoria')) {
+        <p class="campo__error" id="categoria-error">Elige una categoría.</p>
+        }
+      </div>
+
+      <!-- MATRÍCULA (si decides no usarla, borra este bloque entero) -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="matricula">Matrícula</label>
+        <input class="campo__input" id="matricula" type="text" formControlName="matricula" placeholder="Ej.: M-1234-AB"
+          [class.campo__input--error]="tieneError('matricula')" [attr.aria-invalid]="tieneError('matricula')"
+          [attr.aria-describedby]="tieneError('matricula') ? 'matricula-error' : null" />
+        @if (tieneError('matricula')) {
+        <p class="campo__error" id="matricula-error">
+          @if (formulario.controls.matricula.hasError('required')) {
+          La matrícula es obligatoria.
+          } @else {
+          Usa solo letras, números y guiones (ej.: M-1234-AB).
+          }
+        </p>
+        }
+      </div>
+    </fieldset>
+
+    <!-- ================= CASILLA (NUEVO) ================= -->
+    <div>
+      <div class="inscripcion__casilla">
+        <input id="aceptaNormas" type="checkbox" formControlName="aceptaNormas"
+          [attr.aria-invalid]="tieneError('aceptaNormas')"
+          [attr.aria-describedby]="tieneError('aceptaNormas') ? 'normas-error' : null" />
+        <label for="aceptaNormas">He leído y acepto el reglamento del rally.</label>
+      </div>
+      @if (tieneError('aceptaNormas')) {
+      <p class="campo__error" id="normas-error">Debes aceptar el reglamento.</p>
+      }
+    </div>
 
     <button class="boton boton--primario inscripcion__enviar" type="submit">
       Enviar inscripción
