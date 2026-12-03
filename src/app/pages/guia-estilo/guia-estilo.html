@@ -1,4 +1,116 @@
-<section class="guia-estilo">
-  <h1 class="guia-estilo__titulo">Guía de estilo</h1>
-  <p class="guia-estilo__intro">Tokens de diseño y componentes base en vivo.</p>
+<section class="guia">
+  <h1 class="guia__titulo">Guía de estilo</h1>
+  <p class="guia__intro">
+    Tokens de diseño y componentes base del I Rally Classic Motor. Todo lo que ves aquí se genera
+    en vivo desde <code>_variables.scss</code>.
+  </p>
+
+  <!-- 1. PALETA -->
+  <section class="guia__seccion" aria-labelledby="titulo-colores">
+    <h2 class="guia__subtitulo" id="titulo-colores">Paleta cromática</h2>
+    <ul class="guia__colores">
+      @for (color of colores; track color.id) {
+      <li class="muestra">
+        <span class="muestra__color muestra__color--{{ color.id }}"></span>
+        <span class="muestra__nombre">{{ color.nombre }}</span>
+        <code class="muestra__codigo">{{ color.variable }}</code>
+        <code class="muestra__codigo muestra__hex--{{ color.id }}"></code>
+        <span class="muestra__uso">{{ color.uso }}</span>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 2. TIPOGRAFÍA -->
+  <section class="guia__seccion" aria-labelledby="titulo-tipografia">
+    <h2 class="guia__subtitulo" id="titulo-tipografia">Jerarquía tipográfica</h2>
+    <div class="guia__tipos">
+      <div class="guia__tipo">
+        <span class="guia__etiqueta">Título 1 · Playfair Display 700 · $texto-xxl</span>
+        <p class="guia__texto guia__texto--h1">I Rally Classic Motor</p>
+      </div>
+      <div class="guia__tipo">
+        <span class="guia__etiqueta">Título 2 · Playfair Display 700 · $texto-xl</span>
+        <p class="guia__texto guia__texto--h2">Itinerario oficial</p>
+      </div>
+      <div class="guia__tipo">
+        <span class="guia__etiqueta">Título 3 · Playfair Display 700 · $texto-lg</span>
+        <p class="guia__texto guia__texto--h3">Etapa 1: Salida desde el Paddock</p>
+      </div>
+      <div class="guia__tipo">
+        <span class="guia__etiqueta">Cuerpo · Inter 400 · $texto-base</span>
+        <p class="guia__texto">Una jornada de regularidad para automóviles históricos.</p>
+      </div>
+      <div class="guia__tipo">
+        <span class="guia__etiqueta">Pequeño · Inter 400 · $texto-sm</span>
+        <p class="guia__texto guia__texto--pequeno">© Classic Motor Club</p>
+      </div>
+      <div class="guia__tipo">
+        <span class="guia__etiqueta">Datos técnicos · JetBrains Mono · $fuente-datos</span>
+        <p class="guia__texto guia__texto--datos">265 CV · 1961 · 00:42:17.350</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ESPACIADOS -->
+  <section class="guia__seccion" aria-labelledby="titulo-espacios">
+    <h2 class="guia__subtitulo" id="titulo-espacios">Espaciados</h2>
+    <ul class="guia__espacios">
+      @for (espacio of espacios; track espacio) {
+      <li class="guia__espacio">
+        <span class="guia__barra guia__barra--{{ espacio }}"></span>
+        <code class="muestra__codigo">$espacio-{{ espacio }}</code>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 4. BOTONES -->
+  <section class="guia__seccion" aria-labelledby="titulo-botones">
+    <h2 class="guia__subtitulo" id="titulo-botones">Botones y estados</h2>
+    @for (variante of variantes; track variante.clase) {
+    <div class="guia__fila">
+      <h3 class="guia__fila-titulo">{{ variante.nombre }}</h3>
+      <div class="guia__botones">
+        @for (estado of estados; track estado.nombre) {
+        <div class="guia__estado">
+          <button class="boton {{ variante.clase }} {{ estado.clase }}" type="button">
+            Inscribirse
+          </button>
+          <span class="guia__etiqueta">{{ estado.nombre }}</span>
+        </div>
+        }
+        <div class="guia__estado">
+          <button class="boton {{ variante.clase }}" type="button" disabled>Inscribirse</button>
+          <span class="guia__etiqueta">Deshabilitado</span>
+        </div>
+      </div>
+    </div>
+    }
+  </section>
+
+  <!-- 5. COMPONENTES BASE -->
+  <section class="guia__seccion" aria-labelledby="titulo-componentes">
+    <h2 class="guia__subtitulo" id="titulo-componentes">Componentes base</h2>
+    <div class="guia__componentes">
+      <div>
+        <h3 class="guia__fila-titulo">Tarjeta de vehículo</h3>
+        <app-tarjeta-vehiculo [vehiculo]="vehiculoEjemplo" />
+      </div>
+
+      <div class="guia__formulario">
+        <h3 class="guia__fila-titulo">Campos de formulario</h3>
+        <div class="campo">
+          <label class="campo__etiqueta" for="demo-nombre">Nombre (normal)</label>
+          <input class="campo__input" id="demo-nombre" type="text" placeholder="Ej.: Ana García" />
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="demo-email">Email (con error)</label>
+          <input class="campo__input campo__input--error" id="demo-email" type="email" value="ana@" aria-invalid="true"
+            aria-describedby="demo-email-error" />
+          <p class="campo__error" id="demo-email-error">Introduce un email válido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </section>

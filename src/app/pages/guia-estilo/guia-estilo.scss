@@ -1,8 +1,182 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Bloque BEM: .guia-estilo
-.guia-estilo {
+// Bloque BEM: .guia
+.guia {
   @include contenedor;
   padding-block: $espacio-lg;
+
+  &__seccion {
+    margin-top: $espacio-xl;
+  }
+
+  &__subtitulo {
+    padding-bottom: $espacio-xs;
+    border-bottom: 2px solid $color-cuero;
+  }
+
+  &__etiqueta {
+    font-size: $texto-sm;
+    color: $color-gris;
+  }
+
+  // Paleta: 2 columnas en móvil, 4 desde tablet
+  &__colores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $espacio-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  // Tipografía
+  &__tipos {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+  }
+
+  &__texto {
+    margin: 0;
+
+    &--h1,
+    &--h2,
+    &--h3 {
+      font-family: $fuente-titulos;
+      font-weight: $peso-bold;
+      line-height: 1.2;
+      color: $color-verde;
+    }
+
+    &--h1 {
+      font-size: $texto-xxl;
+    }
+
+    &--h2 {
+      font-size: $texto-xl;
+    }
+
+    &--h3 {
+      font-size: $texto-lg;
+    }
+
+    &--pequeno {
+      font-size: $texto-sm;
+    }
+
+    &--datos {
+      font-family: $fuente-datos;
+    }
+  }
+
+  // Espaciados
+  &__espacios {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-sm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__espacio {
+    display: flex;
+    align-items: center;
+    gap: $espacio-md;
+  }
+
+  &__barra {
+    display: block;
+    height: $espacio-md;
+    background-color: $color-burdeos;
+  }
+
+  // Botones
+  &__fila {
+    margin-bottom: $espacio-lg;
+  }
+
+  &__fila-titulo {
+    font-size: $texto-base;
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-md;
+  }
+
+  &__estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $espacio-xs;
+  }
+
+  // Componentes: uno debajo de otro en móvil, en 2 columnas desde tablet
+  &__componentes {
+    display: grid;
+    gap: $espacio-lg;
+
+    @include tablet {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  &__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+  }
+}
+
+// Bloque BEM: .muestra (cada color de la paleta)
+.muestra {
+  display: flex;
+  flex-direction: column;
+  gap: $espacio-xs;
+  font-size: $texto-sm;
+
+  &__color {
+    display: block;
+    height: 80px;
+    border: 1px solid $color-cromo;
+    border-radius: $radio;
+  }
+
+  &__nombre {
+    font-weight: $peso-semi;
+  }
+
+  &__codigo {
+    font-family: $fuente-datos;
+  }
+
+  &__uso {
+    color: $color-gris;
+  }
+}
+
+// ===== Generado desde los mapas de _variables.scss =====
+// @each recorre el mapa y crea una clase por cada color o espacio.
+@each $nombre, $color in $paleta {
+  .muestra__color--#{$nombre} {
+    background-color: $color;
+  }
+
+  .muestra__hex--#{$nombre}::after {
+    content: '#{$color}'; // escribe el código del color, por ejemplo #004225
+  }
+}
+
+@each $nombre, $valor in $espacios {
+  .guia__barra--#{$nombre} {
+    width: $valor;
+  }
 }
