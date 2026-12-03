@@ -6,6 +6,71 @@
   @include contenedor;
   padding-block: $espacio-lg;
 
+  // ---------- Filtros ----------
+  &__filtros {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-md;
+    margin-bottom: $espacio-md;
+
+    @include tablet {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+  }
+
+  &__etiqueta {
+    font-size: $texto-sm;
+    font-weight: $peso-semi;
+  }
+
+  &__buscador {
+    padding: $espacio-sm $espacio-md;
+    font: inherit;
+    background-color: $color-blanco;
+    border: 1px solid $color-cuero;
+    border-radius: $radio;
+
+    @include tablet {
+      min-width: 280px;
+    }
+  }
+
+  &__categorias {
+    display: flex;
+    flex-wrap: wrap; // si no caben, bajan a otra línea
+    gap: $espacio-sm;
+  }
+
+  &__boton {
+    padding: $espacio-sm $espacio-md;
+    font: inherit;
+    color: $color-verde;
+    background-color: transparent;
+    border: 2px solid $color-verde;
+    border-radius: $radio;
+    cursor: pointer;
+    transition: background-color $transicion, color $transicion;
+
+    &:hover {
+      background-color: $color-blanco;
+    }
+
+    &--activo,
+    &--activo:hover {
+      color: $color-crema;
+      background-color: $color-verde;
+    }
+  }
+
+  // ---------- Rejilla de tarjetas ----------
   &__lista {
     display: grid;
     grid-template-columns: 1fr;
