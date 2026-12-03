@@ -4,5 +4,57 @@
 // Bloque BEM: .inscripcion
 .inscripcion {
   @include contenedor;
+  max-width: 760px; // un formulario estrecho se lee mejor
   padding-block: $espacio-lg;
+
+  &__intro {
+    color: $color-gris;
+  }
+
+  &__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-lg;
+  }
+
+  // Cada grupo: 1 columna en móvil, 2 desde tablet
+  &__grupo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-md;
+    margin: 0;
+    padding: $espacio-md;
+    background-color: $color-blanco;
+    border: 1px solid $color-cromo;
+    border-top: 4px solid $color-verde;
+    border-radius: $radio;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      padding: $espacio-lg;
+    }
+  }
+
+  &__leyenda {
+    padding: 0 $espacio-sm;
+    font-family: $fuente-titulos;
+    font-size: $texto-lg;
+    font-weight: $peso-bold;
+    color: $color-verde;
+  }
+
+  &__enviar {
+    align-self: flex-start; // el botón no ocupa todo el ancho
+  }
+
+  &__exito {
+    padding: $espacio-lg;
+    background-color: $color-blanco;
+    border-left: 6px solid $color-exito;
+    border-radius: $radio;
+  }
+
+  &__exito-titulo {
+    color: $color-exito;
+  }
 }

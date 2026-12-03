@@ -1,4 +1,79 @@
 <section class="inscripcion">
   <h1 class="inscripcion__titulo">Inscripción</h1>
-  <p class="inscripcion__intro">Formulario de registro de participantes y vehículos.</p>
+
+  @if (enviado()) {
+  <!-- MENSAJE DE ÉXITO -->
+  <div class="inscripcion__exito" role="status">
+    <h2 class="inscripcion__exito-titulo">¡Inscripción recibida!</h2>
+    <p>Gracias, {{ formulario.controls.nombre.value }}. Te enviaremos la confirmación a
+      {{ formulario.controls.email.value }}.</p>
+    <button class="boton boton--secundario" type="button" (click)="nuevaInscripcion()">
+      Inscribir otro vehículo
+    </button>
+  </div>
+  } @else {
+  <!-- FORMULARIO -->
+  <p class="inscripcion__intro">Todos los campos son obligatorios.</p>
+
+  <form class="inscripcion__formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <fieldset class="inscripcion__grupo">
+      <legend class="inscripcion__leyenda">Datos del participante</legend>
+
+      <!-- NOMBRE -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="nombre">Nombre y apellidos</label>
+        <input class="campo__input" id="nombre" type="text" formControlName="nombre" autocomplete="name"
+          [class.campo__input--error]="tieneError('nombre')" [attr.aria-invalid]="tieneError('nombre')"
+          [attr.aria-describedby]="tieneError('nombre') ? 'nombre-error' : null" />
+        @if (tieneError('nombre')) {
+        <p class="campo__error" id="nombre-error">
+          @if (formulario.controls.nombre.hasError('required')) {
+          El nombre es obligatorio.
+          } @else {
+          El nombre debe tener al menos 3 caracteres.
+          }
+        </p>
+        }
+      </div>
+
+      <!-- EMAIL -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="email">Email</label>
+        <input class="campo__input" id="email" type="email" formControlName="email" autocomplete="email"
+          [class.campo__input--error]="tieneError('email')" [attr.aria-invalid]="tieneError('email')"
+          [attr.aria-describedby]="tieneError('email') ? 'email-error' : null" />
+        @if (tieneError('email')) {
+        <p class="campo__error" id="email-error">
+          @if (formulario.controls.email.hasError('required')) {
+          El email es obligatorio.
+          } @else {
+          Introduce un email válido (ej.: ana@correo.com).
+          }
+        </p>
+        }
+      </div>
+
+      <!-- TELÉFONO -->
+      <div class="campo">
+        <label class="campo__etiqueta" for="telefono">Teléfono</label>
+        <input class="campo__input" id="telefono" type="tel" formControlName="telefono" autocomplete="tel"
+          [class.campo__input--error]="tieneError('telefono')" [attr.aria-invalid]="tieneError('telefono')"
+          [attr.aria-describedby]="tieneError('telefono') ? 'telefono-error' : null" />
+        @if (tieneError('telefono')) {
+        <p class="campo__error" id="telefono-error">
+          @if (formulario.controls.telefono.hasError('required')) {
+          El teléfono es obligatorio.
+          } @else {
+          Introduce un teléfono español de 9 cifras (ej.: 612345678).
+          }
+        </p>
+        }
+      </div>
+    </fieldset>
+
+    <button class="boton boton--primario inscripcion__enviar" type="submit">
+      Enviar inscripción
+    </button>
+  </form>
+  }
 </section>
