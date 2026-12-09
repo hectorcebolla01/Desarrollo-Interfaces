@@ -1,29 +1,28 @@
 <article class="tarjeta">
-    <article class="tarjeta">
-        <img class="tarjeta__imagen" [src]="vehiculo().imagen"
-            [alt]="vehiculo().marca + ' ' + vehiculo().modelo + ' de ' + vehiculo().anio" width="800" height="600"
-            loading="lazy" />
-        <header class="tarjeta__cabecera">
-            <span class="tarjeta__categoria">{{ vehiculo().categoria }}</span>
-            <h2 class="tarjeta__titulo">{{ vehiculo().marca }} {{ vehiculo().modelo }}</h2>
-        </header>
+    <img class="tarjeta__imagen" [src]="vehiculo().imagen"
+        [alt]="vehiculo().marca + ' ' + vehiculo().modelo + ' de ' + vehiculo().anio" width="800" height="600"
+        loading="lazy" />
+    <header class="tarjeta__cabecera">
+        <span class="tarjeta__categoria">{{ vehiculo().categoria }}</span>
+        <h2 class="tarjeta__titulo">{{ vehiculo().marca }} {{ vehiculo().modelo }}</h2>
+    </header>
 
-        <dl class="tarjeta__datos">
-            <div class="tarjeta__dato">
-                <dt class="tarjeta__etiqueta">Año</dt>
-                <dd class="tarjeta__valor">{{ vehiculo().anio }}</dd>
-            </div>
-            <div class="tarjeta__dato">
-                <dt class="tarjeta__etiqueta">Potencia</dt>
-                <dd class="tarjeta__valor">{{ vehiculo().potencia }} CV</dd>
-            </div>
-            <div class="tarjeta__dato">
-                <dt class="tarjeta__etiqueta">País</dt>
-                <dd class="tarjeta__valor">{{ vehiculo().pais }}</dd>
-            </div>
-        </dl>
-        <a class="tarjeta__enlace" [routerLink]="['/catalogo', vehiculo().id]"
-            [attr.aria-label]="'Ver ficha técnica del ' + vehiculo().marca + ' ' + vehiculo().modelo">
-            Ver ficha técnica
-        </a>
-    </article>
+    <dl class="tarjeta__datos">
+        <div class="tarjeta__dato">
+            <dt class="tarjeta__etiqueta">Año</dt>
+            <dd class="tarjeta__valor">{{ vehiculo().anio }}</dd>
+        </div>
+        <div class="tarjeta__dato">
+            <dt class="tarjeta__etiqueta">Potencia</dt>
+            <dd class="tarjeta__valor">{{ vehiculo().potencia }} CV</dd>
+        </div>
+        <div class="tarjeta__dato">
+            <dt class="tarjeta__etiqueta">País</dt>
+            <dd class="tarjeta__valor">{{ vehiculo().pais }}</dd>
+        </div>
+    </dl>
+    <a class="tarjeta__enlace" [routerLink]="['/catalogo', vehiculo().id]"
+        [attr.aria-label]="'Ver ficha técnica del ' + vehiculo().marca + ' ' + vehiculo().modelo">
+        Ver ficha técnica
+    </a>
+</article>

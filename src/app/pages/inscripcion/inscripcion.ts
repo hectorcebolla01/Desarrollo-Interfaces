@@ -31,7 +31,6 @@ export class Inscripcion {
 
   });
 
-  // ¿Hay que mostrar el error de este campo? Solo si es inválido Y ya se ha tocado.
   tieneError(campo: string): boolean {
     const control = this.formulario.get(campo);
     return !!control && control.invalid && control.touched;
