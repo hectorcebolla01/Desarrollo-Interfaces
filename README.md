@@ -1,59 +1,66 @@
-# ClassicMotor
+# I Rally & Concentración Histórica Classic Motor
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Plataforma web oficial del **I Rally & Concentración Histórica Classic Motor**, organizado por Classic Motor Club.
+Trabajo evaluable **DIW-T1** · Desarrollo de Interfaces Web · Joyfe DAW 2026/2027.
 
-## Development server
+## Enlaces
 
-To start a local development server, run:
+- **Repositorio público:** https://github.com/hectorcebolla01/Desarrollo-Interfaces/tree/classic-motor
+- **Aplicación desplegada (Vercel):** https://classic-motor-gamma.vercel.app/
+
+## Secciones
+
+| Ruta | Contenido |
+|---|---|
+| `/` | Inicio: banner del evento, vehículos destacados y mapa del punto de encuentro |
+| `/catalogo` | Catálogo filtrable por categoría y búsqueda (Signals) |
+| `/catalogo/:id` | Ficha técnica del vehículo (año, categoría, potencia, país, historial) |
+| `/itinerario` | Cronograma de la jornada y mapa SVG de las etapas |
+| `/inscripcion` | Formulario reactivo de inscripción con validación |
+| `/guia-estilo` | Guía de estilo interactiva: paleta, tipografía, espaciados, botones y componentes |
+| `/login` · `/panel` | Acceso de la organización y panel protegido con guard |
+
+## Tecnologías y decisiones técnicas
+
+- **Angular 22** con **Standalone Components** (sin `NgModule`).
+- Enrutado con `provideRouter`, lazy loading (`loadComponent` / `loadChildren`) y `authGuard`.
+- Estado reactivo con **Signals** (`signal`, `computed`, `toSignal`).
+- Datos desde **JSON local** (`public/data/vehiculos.json`, `public/data/itinerario.json`) mediante servicios con `HttpClient`.
+- **SCSS modular** propio, sin frameworks CSS: tokens en `src/styles/_variables.scss` y mixins de media queries en `_mixins.scss`.
+- Metodología **BEM** con un máximo de 3 niveles de anidamiento.
+- **Mobile-first** con puntos de ruptura en 375 px, 768 px y 1440 px.
+- Accesibilidad: HTML5 semántico, `lang="es"`, `alt` descriptivo, `:focus-visible`, enlace «Saltar al contenido» y atributos ARIA en formularios y filtros.
+
+## Ejecución en local
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abrir `http://localhost:4200/`. Para generar la versión de producción: `ng build`.
 
-## Code scaffolding
+Credenciales de demostración del panel: usuario `organizacion` · contraseña `classic2027`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Declaración del uso de herramientas de apoyo e Inteligencia Artificial
 
-```bash
-ng generate component component-name
-```
+**Herramientas consultadas:** Claude (Anthropic) como asistente de apoyo durante el desarrollo, junto con la documentación oficial de Angular (angular.dev) y de Sass.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+**Áreas en las que prestó asistencia:**
 
-```bash
-ng generate --help
-```
+- Planificación inicial del proyecto y estructura base de carpetas y componentes.
+- Explicación de conceptos de Angular: Standalone Components, Signals (`signal`, `computed`, `toSignal`), enrutado con lazy loading, guards y formularios reactivos.
+- Apoyo en la organización del SCSS (tokens en `_variables.scss`, mixins mobile-first) y en la aplicación de la metodología BEM.
+- Sugerencias de accesibilidad (atributos ARIA, foco visible, contraste) y resolución de errores.
 
-## Building
+**Validaciones realizadas:**
 
-To build the project run:
+- El código se ha revisado y comprendido paso a paso antes de incorporarlo al proyecto.
+- Comprobación manual de la web a 375 px, 768 px y 1440 px con las herramientas de desarrollo del navegador.
+- Navegación completa por teclado para verificar el foco visible.
+- Prueba de la validación del formulario con datos correctos e incorrectos.
+- Compilación de producción (`ng build`) sin errores y verificación del despliegue en Vercel.
 
-```bash
-ng build
-```
+## Cláusula de autoría
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+«El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
